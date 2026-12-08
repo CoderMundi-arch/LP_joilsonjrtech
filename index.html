@@ -1,0 +1,402 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Joilson Júnior (@joilsonjr.tech) — Tecnologia &amp; Negócios</title>
+  <meta name="description" content="Joilson Júnior, empreendedor em tecnologia e negócios e co-founder da CoderMundi. Acesse o portfólio pessoal, a agência CoderMundi e o ERP MundiOps.">
+  <meta name="author" content="Joilson Júnior">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="robots" content="index, follow">
+
+  <meta property="og:type" content="profile">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:title" content="Joilson Júnior — Tecnologia &amp; Negócios">
+  <meta property="og:description" content="Portfólio pessoal, a agência CoderMundi e o ERP MundiOps em um só lugar.">
+  <!-- Endereço atual no GitHub Pages; trocar aqui se a página ganhar domínio próprio -->
+  <link rel="canonical" href="https://codermundi-arch.github.io/LP_joilsonjrtech/">
+  <meta property="og:url" content="https://codermundi-arch.github.io/LP_joilsonjrtech/">
+  <meta property="og:image" content="https://codermundi-arch.github.io/LP_joilsonjrtech/assets/images/joilson.webp">
+  <meta name="twitter:card" content="summary">
+
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <style>
+    @property --spin { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+
+    :root {
+      --bg: #ffffff;
+      --surface: #f5f5f7;
+      --line: #e8e8ed;
+      --ink: #000000;
+      --ink-2: #6e6e73;
+      --pink: #de104f;
+      --teal: #0f766e;
+      --teal-hi: #2dd4bf;
+      --font: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      --mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+      --ease: cubic-bezier(0.16, 1, 0.3, 1);
+      color-scheme: light;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      min-height: 100svh;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font);
+      font-size: 1rem;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      display: flex;
+      justify-content: center;
+    }
+    /* grade de pontos leve no topo, como no portfólio */
+    body::before {
+      content: "";
+      position: fixed; inset: 0; z-index: -1; pointer-events: none;
+      background-image: radial-gradient(circle, #d9d9de 1px, transparent 1.2px);
+      background-size: 22px 22px;
+      -webkit-mask-image: radial-gradient(ellipse 70% 45% at 50% 0%, #000 0%, transparent 75%);
+              mask-image: radial-gradient(ellipse 70% 45% at 50% 0%, #000 0%, transparent 75%);
+      opacity: .7;
+    }
+    a { color: inherit; }
+    :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+
+    .page {
+      width: 100%;
+      max-width: 520px;
+      padding: max(2.25rem, env(safe-area-inset-top)) 16px max(1.5rem, env(safe-area-inset-bottom));
+      display: flex;
+      flex-direction: column;
+      gap: 1.75rem;
+    }
+
+    /* ---------- perfil ---------- */
+    .profile { text-align: center; display: flex; flex-direction: column; align-items: center; }
+    .avatar { position: relative; width: 104px; height: 104px; margin-bottom: 1rem; }
+    .avatar::before { /* anel girando, preto e cinza (marca pessoal) */
+      content: ""; position: absolute; inset: -5px; border-radius: 50%;
+      background: conic-gradient(from var(--spin), var(--ink) 0 70%, #c7c7cc 85%, var(--ink) 100%);
+      animation: spin 6s linear infinite;
+    }
+    .avatar img {
+      position: relative;
+      width: 100%; height: 100%; display: block; border-radius: 50%; object-fit: cover;
+      background: var(--surface);
+      box-shadow: 0 0 0 3px var(--bg), 0 18px 40px -18px rgba(0,0,0,.5);
+    }
+    .avatar__mono {
+      position: absolute; right: -6px; bottom: 0;
+      width: 36px; height: 36px; border-radius: 11px;
+      display: grid; place-items: center;
+      background: var(--ink); color: #fff;
+      font-family: var(--mono); font-size: .8125rem; font-weight: 500; letter-spacing: -.04em;
+      box-shadow: 0 0 0 3px var(--bg);
+    }
+    .name { margin: 0; font-size: 1.75rem; font-weight: 600; letter-spacing: -0.035em; line-height: 1.1; }
+    .handle { margin: .4rem 0 0; font-family: var(--mono); font-size: .8125rem; color: var(--ink-2); }
+    .bio { margin: .85rem 0 0; font-size: 1.0625rem; font-weight: 500; letter-spacing: -0.01em; }
+    .cofounder { margin: .25rem 0 0; font-size: .9375rem; color: var(--ink-2); }
+    .cofounder b { color: var(--ink); font-weight: 500; }
+    .tags {
+      list-style: none; margin: .95rem 0 0; padding: 0;
+      display: flex; flex-wrap: wrap; justify-content: center; gap: .4rem;
+    }
+    .tags li {
+      font-family: var(--mono); font-size: .6875rem; letter-spacing: .06em; text-transform: uppercase;
+      color: var(--ink-2); padding: .4rem .7rem; border: 1px solid var(--line); border-radius: 99px; background: var(--bg);
+    }
+
+    /* ---------- banners ---------- */
+    .links { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: .9rem; }
+
+    .bn {
+      --c1: #000; --c2: #111; --glow: rgba(222,16,79,.55); --chip: rgba(255,255,255,.1);
+      --mx: 80%; --my: 0%;
+      position: relative; isolation: isolate; overflow: hidden;
+      display: flex; flex-direction: column;
+      min-height: 248px; padding: 20px 20px 0;
+      border-radius: 22px; text-decoration: none; color: #fff;
+      background: linear-gradient(150deg, var(--c1) 0%, var(--c2) 100%);
+      box-shadow: 0 1px 0 rgba(255,255,255,.12) inset, 0 20px 40px -24px rgba(0,0,0,.55);
+      transition: transform .5s var(--ease), box-shadow .5s var(--ease);
+      -webkit-tap-highlight-color: transparent;
+    }
+    /* brilho de cor que respira no canto */
+    .bn::before {
+      content: ""; position: absolute; z-index: -1;
+      width: 340px; height: 340px; right: -120px; top: -150px; border-radius: 50%;
+      background: radial-gradient(circle, var(--glow) 0%, transparent 65%);
+      animation: breathe 7s ease-in-out infinite;
+    }
+    /* grade fina + luz que segue o cursor */
+    .bn::after {
+      content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+      background:
+        radial-gradient(260px circle at var(--mx) var(--my), rgba(255,255,255,.14), transparent 60%),
+        linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px) 0 0 / 24px 24px,
+        linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px) 0 0 / 24px 24px;
+      -webkit-mask-image: linear-gradient(180deg, #000 0%, transparent 85%);
+              mask-image: linear-gradient(180deg, #000 0%, transparent 85%);
+    }
+    .bn__shine { /* faixa de luz que cruza o banner */
+      position: absolute; inset: 0; z-index: 3; pointer-events: none; overflow: hidden; border-radius: inherit;
+    }
+    .bn__shine::before {
+      content: ""; position: absolute; top: -20%; bottom: -20%; width: 40%; left: -60%;
+      background: linear-gradient(100deg, transparent, rgba(255,255,255,.16), transparent);
+      transform: skewX(-18deg);
+      animation: shine 6.5s var(--ease) infinite;
+      animation-delay: var(--sd, 1.2s);
+    }
+
+    .bn__top { display: flex; align-items: center; justify-content: space-between; gap: .75rem; }
+    .bn__chip {
+      display: inline-flex; align-items: center; gap: .45rem;
+      padding: .35rem .65rem; border-radius: 99px; background: var(--chip);
+      font-family: var(--mono); font-size: .625rem; letter-spacing: .08em; text-transform: uppercase;
+      backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+    }
+    .bn__chip i { width: 6px; height: 6px; border-radius: 50%; background: var(--dot, var(--pink)); box-shadow: 0 0 0 3px color-mix(in srgb, var(--dot, var(--pink)) 30%, transparent); }
+    .bn__go {
+      width: 38px; height: 38px; flex: none; border-radius: 50%; display: grid; place-items: center;
+      background: #fff; color: #000;
+      transition: transform .5s var(--ease);
+    }
+    .bn__go svg { width: 16px; height: 16px; }
+
+    .bn__title { margin: .85rem 0 0; font-size: 1.375rem; font-weight: 600; letter-spacing: -0.03em; line-height: 1.12; text-wrap: balance; }
+    .bn__sub { margin: .35rem 0 0; font-size: .9375rem; line-height: 1.4; color: rgba(255,255,255,.74); }
+
+    /* tela do projeto saindo pela base do banner */
+    .bn__shot {
+      position: relative; margin: 1.1rem -2px 0 auto; width: 88%;
+      border-radius: 12px 12px 0 0; overflow: hidden;
+      background: #fff;
+      box-shadow: 0 0 0 1px rgba(255,255,255,.18), 0 -10px 40px -12px rgba(0,0,0,.6);
+      transform: translateY(8px) rotate(-1.2deg); transform-origin: 100% 100%;
+      transition: transform .7s var(--ease);
+      height: 112px;
+    }
+    .bn__bar { height: 18px; display: flex; align-items: center; gap: 4px; padding: 0 8px; background: #f2f2f4; border-bottom: 1px solid #e6e6ea; }
+    .bn__bar i { width: 5px; height: 5px; border-radius: 50%; background: #d2d2d8; }
+    .bn__bar span { margin-left: auto; margin-right: auto; font-family: var(--mono); font-size: 8px; color: #8e8e93; }
+    .bn__shot img { display: block; width: 100%; height: auto; transition: transform 1.2s var(--ease); transform-origin: 50% 0; }
+
+    @media (hover: hover) {
+      .bn:hover { transform: translateY(-3px); box-shadow: 0 1px 0 rgba(255,255,255,.14) inset, 0 28px 50px -22px var(--glow); }
+      .bn:hover .bn__shot { transform: translateY(0) rotate(0deg); }
+      .bn:hover .bn__shot img { transform: scale(1.04); }
+      .bn:hover .bn__go { transform: rotate(-45deg) scale(1.06); }
+    }
+    .bn:active { transform: scale(.985); transition-duration: .15s; }
+
+    /* 1 · portfólio pessoal: preto com detalhe rosa + borda animada */
+    .bn--me { --c1: #1a1a1a; --c2: #000; --glow: rgba(255,255,255,.22); --dot: #fff; }
+    .bn--me .bn__ring {
+      position: absolute; inset: 0; z-index: 2; border-radius: inherit; pointer-events: none; padding: 1px;
+      background: conic-gradient(from var(--spin), transparent 0 60%, rgba(255,255,255,.55) 78%, #fff 82%, transparent 92%);
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor; mask-composite: exclude;
+      animation: spin 5s linear infinite;
+    }
+    .bn--me .bn__chip { color: #fff; }
+
+    /* 2 · CoderMundi: rosa */
+    /* identidade do site da agência: fundo preto, estrelas e o horizonte do planeta em #DE104F */
+    .bn--agency { --c1: #0b0b0d; --c2: #000; --glow: rgba(222,16,79,.35); --chip: rgba(222,16,79,.16); --dot: var(--pink); --sd: 2.4s; }
+    .bn--agency::after { /* estrelas no lugar da grade */
+      background:
+        radial-gradient(260px circle at var(--mx) var(--my), rgba(255,255,255,.1), transparent 60%),
+        radial-gradient(1px 1px at 12% 22%, rgba(255,255,255,.7), transparent),
+        radial-gradient(1px 1px at 34% 64%, rgba(255,255,255,.45), transparent),
+        radial-gradient(1px 1px at 58% 14%, rgba(255,255,255,.6), transparent),
+        radial-gradient(1.5px 1.5px at 76% 40%, rgba(255,255,255,.55), transparent),
+        radial-gradient(1px 1px at 90% 70%, rgba(255,255,255,.4), transparent),
+        radial-gradient(1px 1px at 46% 36%, rgba(255,255,255,.35), transparent),
+        radial-gradient(1px 1px at 22% 84%, rgba(255,255,255,.35), transparent);
+      -webkit-mask-image: none; mask-image: none;
+    }
+    .bn__planet {
+      position: absolute; z-index: -1; pointer-events: none;
+      left: -35%; width: 170%; aspect-ratio: 1; top: 64%;
+      border-radius: 50%; background: #050506;
+      box-shadow:
+        0 -1px 0 0 #ff5b8e,
+        0 -6px 18px 0 rgba(222,16,79,.95),
+        0 -26px 70px 6px rgba(222,16,79,.6),
+        0 -60px 140px 20px rgba(222,16,79,.28);
+      animation: horizon 6s ease-in-out infinite;
+    }
+    @keyframes horizon { 50% { box-shadow: 0 -1px 0 0 #ff7aa3, 0 -8px 22px 0 rgba(222,16,79,1), 0 -32px 80px 10px rgba(222,16,79,.68), 0 -70px 160px 26px rgba(222,16,79,.32); } }
+    .bn--agency .bn__chip { color: #ff6f9b; }
+    .bn--agency .bn__title b { color: var(--pink); font-weight: 600; }
+    .bn--agency .bn__shot { box-shadow: 0 0 0 1px rgba(255,255,255,.14), 0 -12px 40px -10px rgba(222,16,79,.55); }
+
+    /* 3 · MundiOps: verde-água */
+    .bn--erp { --c1: #0f766e; --c2: #053d39; --glow: rgba(45,212,191,.55); --chip: rgba(0,0,0,.2); --dot: var(--teal-hi); --sd: 3.6s; }
+    .bn--erp .bn__sub { color: rgba(255,255,255,.84); }
+    .bn__badge {
+      display: inline-flex; align-items: center; gap: .35rem; margin-top: .7rem;
+      padding: .3rem .6rem; border-radius: 8px; background: #fff; color: #0b5d57;
+      font-size: .75rem; font-weight: 600; letter-spacing: -0.005em;
+    }
+    .bn__badge svg { width: 13px; height: 13px; }
+
+    /* ---------- rodapé ---------- */
+    .foot { margin-top: auto; padding-top: .25rem; text-align: center; display: flex; flex-direction: column; gap: .4rem; align-items: center; }
+    .foot a {
+      display: inline-flex; align-items: center; gap: .45rem; min-height: 44px; padding: 0 .75rem;
+      font-size: .875rem; color: var(--ink-2); text-decoration: none; border-radius: 99px; transition: color .25s;
+    }
+    .foot a:hover { color: var(--ink); }
+    .foot a svg { width: 16px; height: 16px; }
+    .foot small { font-family: var(--mono); font-size: .6875rem; color: #a1a1a6; letter-spacing: .02em; }
+
+    /* ---------- animações ---------- */
+    .in { opacity: 0; transform: translateY(14px); filter: blur(4px); animation: in .9s var(--ease) forwards; animation-delay: calc(var(--i, 0) * 80ms + 80ms); }
+    @keyframes in { to { opacity: 1; transform: none; filter: none; } }
+    @keyframes spin { to { --spin: 360deg; } }
+    @keyframes breathe { 0%, 100% { transform: translate(0, 0) scale(1); opacity: .9; } 50% { transform: translate(-30px, 24px) scale(1.15); opacity: 1; } }
+    @keyframes shine { 0% { left: -60%; } 30%, 100% { left: 130%; } }
+
+    @media (prefers-reduced-motion: reduce) {
+      .in { animation: none; opacity: 1; transform: none; filter: none; }
+      .avatar::before, .bn::before, .bn--me .bn__ring, .bn__planet { animation: none; }
+      .bn__shine { display: none; }
+      .bn, .bn__shot, .bn__shot img, .bn__go { transition: none; }
+    }
+    @media (max-width: 360px) {
+      .bn { padding: 16px 16px 0; min-height: 236px; }
+      .bn__title { font-size: 1.25rem; }
+      .name { font-size: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+
+    <header class="profile">
+      <div class="avatar in" style="--i:0">
+        <img src="assets/images/joilson.webp" width="480" height="480" alt="Foto de Joilson Júnior sorrindo">
+        <span class="avatar__mono" aria-hidden="true">JJ</span>
+      </div>
+      <h1 class="name in" style="--i:1">Joilson Júnior</h1>
+      <p class="handle in" style="--i:1">@joilsonjr.tech</p>
+      <p class="bio in" style="--i:2">Empreendedor | Tecnologia &amp; Negócios</p>
+      <p class="cofounder in" style="--i:2">Co-Founder da <b>@codermundi</b></p>
+      <ul class="tags in" style="--i:3" aria-label="Áreas de foco">
+        <li>Estratégia</li>
+        <li>Vendas</li>
+        <li>Transformação Digital</li>
+      </ul>
+    </header>
+
+    <nav aria-label="Links principais">
+      <ul class="links">
+
+        <!--
+          TODO (WhatsApp): adicionar depois, acima dos outros banners.
+          Trocar 55XXXXXXXXXXX pelo número real (só dígitos, com DDI e DDD) e descomentar o bloco.
+          Sugestão de cor: --c1: #16a34a; --c2: #0b5f2c; --glow: rgba(74,222,128,.55)
+
+        <li class="in" style="--i:4">
+          <a class="bn bn--whatsapp" href="https://wa.me/55XXXXXXXXXXX?text=Ol%C3%A1%2C%20Joilson!%20Vim%20pelo%20Instagram." target="_blank" rel="noopener noreferrer" data-spot>
+            <span class="bn__shine" aria-hidden="true"></span>
+            <span class="bn__top">
+              <span class="bn__chip"><i></i>WhatsApp</span>
+              <span class="bn__go" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M4 12 12 4M5.5 4H12v6.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            </span>
+            <span class="bn__title">Fale comigo no WhatsApp</span>
+            <span class="bn__sub">Resposta rápida • Atendimento direto</span>
+          </a>
+        </li>
+        -->
+
+        <!-- 1 · Marca pessoal (não é a agência) -->
+        <li class="in" style="--i:4">
+          <!-- Link do portfólio pessoal: prévia atual no GitHub Pages. Trocar aqui quando houver domínio próprio, mantendo a UTM. -->
+          <a class="bn bn--me" href="https://codermundi-arch.github.io/LP_portfoliojoilson/?utm_source=instagram&amp;utm_medium=linknabio&amp;utm_campaign=joilsonjr_tech" target="_blank" rel="noopener" data-spot>
+            <span class="bn__ring" aria-hidden="true"></span>
+            <span class="bn__shine" aria-hidden="true"></span>
+            <span class="bn__top">
+              <span class="bn__chip"><i></i>Marca pessoal</span>
+              <span class="bn__go" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M4 12 12 4M5.5 4H12v6.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            </span>
+            <span class="bn__title">Portfólio Pessoal — Joilson Júnior</span>
+            <span class="bn__sub">Projetos, cases e trajetória</span>
+            <span class="bn__shot" aria-hidden="true">
+              <span class="bn__bar"><i></i><i></i><i></i><span>portfólio · joilson júnior</span></span>
+              <img src="assets/images/banner-portfolio.webp" width="760" height="422" alt="" loading="eager" decoding="async">
+            </span>
+          </a>
+        </li>
+
+        <!-- 2 · Agência (não é o portfólio pessoal) -->
+        <li class="in" style="--i:5">
+          <a class="bn bn--agency" href="https://codermundi.com.br/?utm_source=instagram&amp;utm_medium=linknabio&amp;utm_campaign=joilsonjr_tech" target="_blank" rel="noopener" data-spot>
+            <span class="bn__planet" aria-hidden="true"></span>
+            <span class="bn__shine" aria-hidden="true"></span>
+            <span class="bn__top">
+              <span class="bn__chip"><i></i>Agência</span>
+              <span class="bn__go" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M4 12 12 4M5.5 4H12v6.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            </span>
+            <span class="bn__title"><b>C</b>oder<b>M</b>undi — Agência</span>
+            <span class="bn__sub">Sites, e-commerce, IA e automações</span>
+            <span class="bn__shot" aria-hidden="true">
+              <span class="bn__bar"><i></i><i></i><i></i><span>codermundi.com.br</span></span>
+              <img src="assets/images/banner-codermundi.webp" width="760" height="344" alt="" loading="lazy" decoding="async">
+            </span>
+          </a>
+        </li>
+
+        <!-- 3 · Produto -->
+        <li class="in" style="--i:6">
+          <a class="bn bn--erp" href="https://mundiops.com.br/?utm_source=instagram&amp;utm_medium=linknabio&amp;utm_campaign=joilsonjr_tech" target="_blank" rel="noopener" data-spot>
+            <span class="bn__shine" aria-hidden="true"></span>
+            <span class="bn__top">
+              <span class="bn__chip"><i></i>ERP</span>
+              <span class="bn__go" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M4 12 12 4M5.5 4H12v6.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            </span>
+            <span class="bn__title">MundiOps — ERP para lojistas</span>
+            <span class="bn__sub">Teste grátis por 7 dias • Sem cartão de crédito</span>
+            <span class="bn__shot" aria-hidden="true">
+              <span class="bn__bar"><i></i><i></i><i></i><span>mundiops.com.br</span></span>
+              <img src="assets/images/banner-mundiops.webp" width="760" height="400" alt="" loading="lazy" decoding="async">
+            </span>
+          </a>
+        </li>
+
+      </ul>
+    </nav>
+
+    <footer class="foot in" style="--i:7">
+      <a href="https://www.instagram.com/joilsonjr.tech/?utm_source=instagram&amp;utm_medium=linknabio&amp;utm_campaign=joilsonjr_tech" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.6"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor"/></svg>
+        Instagram @joilsonjr.tech
+      </a>
+      <small>© 2026 Joilson Júnior</small>
+    </footer>
+
+  </main>
+
+  <script>
+    // luz que acompanha o cursor dentro do banner (só em dispositivos com mouse)
+    if (matchMedia('(hover: hover)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.querySelectorAll('[data-spot]').forEach(function (el) {
+        el.addEventListener('pointermove', function (e) {
+          var r = el.getBoundingClientRect();
+          el.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+          el.style.setProperty('--my', (e.clientY - r.top) + 'px');
+        });
+      });
+    }
+  </script>
+</body>
+</html>
